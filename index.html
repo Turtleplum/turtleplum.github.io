@@ -285,6 +285,26 @@
     .pc-sign { margin-top: 1.6rem; font-family: var(--hand); font-size: 1.35rem; color: var(--muted); transform: rotate(-1.5deg); transform-origin: left; }
     .arr-u { display: none; }
 
+    /* Recent-work strip (replaces the stats row) */
+    .pc-recent { grid-column: 1 / span 8; display: flex; flex-direction: column; }
+    .pc-recent-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding: 1rem 1.25rem .55rem; }
+    .pc-recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); flex: 1; }
+    .recent { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem 1.25rem 1.25rem; border-right: 1px solid var(--line); transition: background .3s; }
+    .recent:last-child { border-right: none; }
+    @media (hover: hover) { .recent:hover { background: var(--bg); } .recent:hover .recent-name { color: var(--accent); } }
+    .recent-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .recent-eyebrow { font-size: .54rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .recent.is-new .recent-eyebrow { color: var(--accent); }
+    .recent-arr { color: var(--accent); }
+    .recent-name { font-family: var(--display); font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: .92; letter-spacing: .03em; transition: color .2s; margin-top: auto; }
+    .recent-sub { font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 1024px) { .pc-recent { grid-column: 1 / -1; } }
+    @media (max-width: 640px) {
+      .pc-recent-grid { grid-template-columns: 1fr; }
+      .recent { border-right: none; border-bottom: 1px solid var(--line); }
+      .recent:last-child { border-bottom: none; }
+    }
+
     /* Portrait slot — art breaks out of the top of the card */
     .pc-portrait {
       position: relative; z-index: 2; min-height: 300px;
@@ -462,6 +482,7 @@
     .filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .work-masonry { columns: 3; column-gap: 1.5rem; }
     .work-item {
+      display: block; color: inherit; text-decoration: none;   /* so cards used as <a> links don't get link styling */
       break-inside: avoid; margin-bottom: 1.8rem; position: relative; cursor: pointer;
       background: var(--bg2); border: 1px solid var(--line);
       padding: .65rem .65rem .15rem;
@@ -472,8 +493,8 @@
     .work-item:nth-child(3n+2) { --tilt: .8deg; }
     .work-item:nth-child(3n)   { --tilt: -.35deg; }
     .work-item::before {
-      content: ''; position: absolute; top: -10px; left: 50%;
-      width: 82px; height: 22px; background: var(--tape);
+      content: ''; position: absolute; top: -6px; left: 50%;
+      width: 82px; height: 18px; background: var(--tape);
       transform: translateX(-50%) rotate(-3deg); z-index: 2;
     }
     @media (hover: hover) {
@@ -767,12 +788,29 @@
       <p class="pc-also"><b>+ also</b> — Raspberry Pi · Unreal Engine · AutoCAD · Packet Tracer · Vegas Pro · Canva</p>
     </div>
 
-    <!-- STATS -->
-    <div class="pc pc-stats" style="--d:.62s">
-      <div class="stat"><div class="stat-num"><span data-to="7">7</span><i>+</i></div><div class="stat-label">Years<br>illustrating</div></div>
-      <div class="stat"><div class="stat-num"><span data-to="5">5</span></div><div class="stat-label">Projects shipped<br>at Datakraf</div></div>
-      <div class="stat"><div class="stat-num"><span data-to="2">2</span></div><div class="stat-label">Security<br>certifications</div></div>
-      <div class="stat"><div class="stat-num"><span data-to="3">3</span></div><div class="stat-label">Industries — gov,<br>IoT, construction</div></div>
+    <!-- RECENT WORK (replaces stats) -->
+    <div class="pc pc-recent" style="--d:.62s">
+      <div class="pc-recent-head">
+        <span class="pc-label">Recent work</span>
+        <span class="pc-aside">freshly shipped ✦</span>
+      </div>
+      <div class="pc-recent-grid">
+        <a class="recent is-new" href="https://farizhassan.com/Jelajah-MyINFRA/battle.html" target="_blank" rel="noopener" aria-label="MyINFRA Battle Game (opens in a new tab)">
+          <div class="recent-top"><span class="recent-eyebrow">New ✦</span><span class="recent-arr" aria-hidden="true">↗</span></div>
+          <div class="recent-name">MyINFRA<br>Battle Game</div>
+          <div class="recent-sub">Game · 2026</div>
+        </a>
+        <a class="recent" href="https://myinfrav2.kkr.gov.my/" target="_blank" rel="noopener" aria-label="MyINFRA website (opens in a new tab)">
+          <div class="recent-top"><span class="recent-eyebrow">Live site</span><span class="recent-arr" aria-hidden="true">↗</span></div>
+          <div class="recent-name">MyINFRA<br>Website</div>
+          <div class="recent-sub">Asset System · 2025</div>
+        </a>
+        <a class="recent" href="https://hr.tourism.gov.my/" target="_blank" rel="noopener" aria-label="Tourism Malaysia SenangHR (opens in a new tab)">
+          <div class="recent-top"><span class="recent-eyebrow">Live site</span><span class="recent-arr" aria-hidden="true">↗</span></div>
+          <div class="recent-name">SenangHR</div>
+          <div class="recent-sub">Tourism Malaysia · 2025</div>
+        </a>
+      </div>
     </div>
 
     <!-- STATUS -->
@@ -830,7 +868,7 @@
   <div class="work-masonry reveal rd3">
 
     <!-- MyINFRA -->
-    <div class="work-item" data-cat="design">
+    <a class="work-item" data-cat="design" href="https://myinfrav2.kkr.gov.my/" target="_blank" rel="noopener" aria-label="Open MyINFRA (opens in a new tab)">
       <div class="thumb-inner">
         <img src="assets/work/myinfra-preview.png" data-gif="assets/work/myinfra-preview.gif"
              class="wt wt-1 hover-gif" alt="MyINFRA" loading="lazy" decoding="async"/>
@@ -839,10 +877,21 @@
       <div class="work-cap"><span class="work-cap-name">MyINFRA</span><span class="work-cap-year">2025</span></div>
       <div style="font-size:.62rem; color:var(--muted); padding-bottom:.4rem; letter-spacing:.04em;">Immovable Asset Management System</div>
       <div class="work-hover-line"></div>
-    </div>
+    </a>
+
+    <!-- MyINFRA Battle Game -->
+    <a class="work-item" data-cat="tech" href="https://farizhassan.com/Jelajah-MyINFRA/battle.html" target="_blank" rel="noopener" aria-label="Play the MyINFRA Battle Game (opens in a new tab)">
+      <div class="thumb-inner">
+        <img src="assets/work/myinfra-battle-preview.png" data-gif="assets/work/myinfra-battle-preview.gif"
+             class="wt wt-4 hover-gif" alt="MyINFRA Battle Game" loading="lazy" decoding="async"/>
+        <div class="thumb-tag">Game</div>
+      </div>
+      <div class="work-cap"><span class="work-cap-name">MyINFRA Battle Game</span><span class="work-cap-year">2026</span></div>
+      <div class="work-hover-line"></div>
+    </a>
 
     <!-- SenangHR -->
-    <div class="work-item" data-cat="design">
+    <a class="work-item" data-cat="design" href="https://hr.tourism.gov.my/" target="_blank" rel="noopener" aria-label="Open Tourism Malaysia SenangHR (opens in a new tab)">
       <div class="thumb-inner">
         <img src="assets/work/senanghr-preview.png" data-gif="assets/work/senanghr-preview.gif"
              class="wt wt-7 hover-gif" alt="Tourism Malaysia SenangHR" loading="lazy" decoding="async"/>
@@ -850,10 +899,10 @@
       </div>
       <div class="work-cap"><span class="work-cap-name">Tourism Malaysia SenangHR</span><span class="work-cap-year">2025</span></div>
       <div class="work-hover-line"></div>
-    </div>
+    </a>
 
     <!-- SiOT -->
-    <div class="work-item" data-cat="tech">
+    <a class="work-item" data-cat="tech" href="https://syswelliot.com/" target="_blank" rel="noopener" aria-label="Open Syswell Smart Office / IoT (opens in a new tab)">
       <div class="thumb-inner">
         <img src="assets/work/siot-preview.png" data-gif="assets/work/siot-preview.gif"
              class="wt wt-2 hover-gif" alt="Syswell Smart Office" loading="lazy" decoding="async"/>
@@ -861,10 +910,10 @@
       </div>
       <div class="work-cap"><span class="work-cap-name">Syswell Smart Office (SiOT)</span><span class="work-cap-year">2022</span></div>
       <div class="work-hover-line"></div>
-    </div>
+    </a>
 
     <!-- TenderDB -->
-    <div class="work-item" data-cat="tech">
+    <a class="work-item" data-cat="tech" href="https://tenderdb.com/" target="_blank" rel="noopener" aria-label="Open TenderDB Scraper (opens in a new tab)">
       <div class="thumb-inner">
         <img src="assets/work/tenderdb-preview.png" data-gif="assets/work/tenderdb-preview.gif"
              class="wt wt-4 hover-gif" alt="TenderDB Scraper" loading="lazy" decoding="async"/>
@@ -872,18 +921,7 @@
       </div>
       <div class="work-cap"><span class="work-cap-name">TenderDB Scraper</span><span class="work-cap-year">2024</span></div>
       <div class="work-hover-line"></div>
-    </div>
-
-    <!-- SunBear -->
-    <div class="work-item" data-cat="art">
-      <div class="thumb-inner">
-        <img src="assets/work/sunbear-preview.png" data-gif="assets/work/sunbear-preview.gif"
-             class="wt wt-5 hover-gif" alt="TourismMalaysia SunBear" loading="lazy" decoding="async"/>
-        <div class="thumb-tag">Character Design</div>
-      </div>
-      <div class="work-cap"><span class="work-cap-name">TourismMalaysia SunBear</span><span class="work-cap-year">2025</span></div>
-      <div class="work-hover-line"></div>
-    </div>
+    </a>
 
     <!-- 3D -->
     <div class="work-item" data-cat="3d">
